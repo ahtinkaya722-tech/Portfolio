@@ -1,29 +1,39 @@
 import { FaEnvelope, FaXmark } from "react-icons/fa6";
 import emailjs from "@emailjs/browser";
+import { useRef } from "react";
+import Swal from "sweetalert2";
 const ContactBox = ({ email, onClose }) => {
  
+const form = useRef();
 
-    const sendEmail =()=>{
-
-      const template = {
-        from_name:"Portfolio Visitor",
-        reply_to:email,
-        message:"Hello A Htin Ka Ya, I visited your portfolio and would like to connect with you."
-
-      }
-      emailjs.send(
+    const sendEmail =(e)=>{
+       e.preventDefault();
+  
+      emailjs.sendForm(
           "service_dt1koch",
           "template_pxky1to",
-          template,
+          form.current,
           "UIyvoL_a2dB3PlfZZ"
 
       )
          .then(() => {
-      alert("Message sent successfully!");
+         Swal.fire({
+      icon: "success",
+      title: "Sent Successfully!",
+      text: "Your message has been delivered.",
+      confirmButtonColor: "#4f46e5"
+    });
+
+    form.current.reset();
     })
     .catch((error) => {
       console.log(error);
-      alert("Failed to send message. Please try again.");
+        Swal.fire({
+      icon: "error",
+      title: "Failed to Send",
+      text: "Please try again later.",
+      confirmButtonColor: "#e53935"
+    });
     });
     }
 
@@ -41,13 +51,29 @@ const ContactBox = ({ email, onClose }) => {
         <h3>Let's Connect</h3>
         <p>Send me an email for freelance projects, frontend work, or content collaborations.</p>
 
-        <a className="email-link" href={`mailto:${email}`}>
-          {email}
-        </a>
+   <div className="box">
+     
+     <form action="" ref={form} onSubmit={sendEmail}>
+       <input type="text" name="name" placeholder="Your Name..." required/>
+       <input type="email" name="email" placeholder="Your Email..." required/>
+         <textarea
+           name="message"
+           placeholder="Write your message..."
+           rows="6"
+           required
+         />
+    <a className="email-link" href={`mailto:${email}`}>
+  {email}
+</a>
+     
+           <br />
+             <button className="send-email-btn" type="submit" >
+            Send Email
+          </button>
+     </form>
+   </div>
 
-        <a className="send-email-btn" onClick={sendEmail}>
-          Send Email
-        </a>
+  
       </div>
     </div>
   );
