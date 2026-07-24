@@ -16,14 +16,14 @@ const AboutMe = () => {
 
     <>
 
-      <div className="grid-container">
-
-        <div className="grid_item profile_card">
+      <div className="grid-container w-full h-full">
+       
+        <div className="grid_item profile_card animate-fade-in">
           <img src={profileImage} alt="profile" />
         </div>
 
-        <div className="grid_item info_card">
-          <h1>Hello, I'm A Htin Ka Ya</h1>
+        <div className="grid_item info_card animate-fade-in-left">
+          <h1 className="">Hello, I'm A Htin Ka Ya</h1>
 
           <h2>Frontend Developer & Content Creator</h2>
 
@@ -44,7 +44,7 @@ const AboutMe = () => {
 
         {/* link card */}
 
-        <div className="grid_item links_card">
+        <div className="grid_item links_card animate-fade-in-left">
           <h3>Links</h3>
           <div className="links-icons">
             <a href="https://www.linkedin.com/in/ahtinkaya-ahtinkaya-7080b7410/" target="_blank">
@@ -67,7 +67,7 @@ const AboutMe = () => {
 
         </div>
 
-        <div className="grid_item skills_card">
+        <div className="grid_item skills_card animate-fade-in">
           <h3>Skills</h3>
           <ul className="skills">
             <li><FaReact /> React</li>
@@ -78,7 +78,7 @@ const AboutMe = () => {
             <li><FaJs /> JavaScript</li>
           </ul>
         </div>
-        <div className="grid_item other_skills_card">
+        <div className="grid_item other_skills_card animate-fade-in">
           <h3>Other Skills</h3>
           <ul className="other_skills">
             <li className="media-skill"><FaFilm /> DaVinci Resolve</li>
@@ -86,7 +86,7 @@ const AboutMe = () => {
             <li className="media-skill"><FaIcons /> Media Production</li>
           </ul>
         </div>
-        <div className="grid_item status_card">
+        <div className="grid_item status_card animate-fade-in-left">
           <div className="status-indicator">
 
             <span className="pulse-dot"></span>

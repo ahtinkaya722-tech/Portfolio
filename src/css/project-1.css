@@ -1,0 +1,21 @@
+.mySwiper .swiper-button-next,
+.mySwiper .swiper-button-prev {
+  color: #fbbf24; /* Tailwind amber-400 */
+  transform: scale(0.65);
+}
+
+.mySwiper .swiper-pagination-bullet {
+  background-color: #ffffff;
+  opacity: 0.5;
+}
+
+.mySwiper .swiper-pagination-bullet-active {
+  background-color: #fbbf24;
+  opacity: 1;
+}
+
+.mySwiper .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
