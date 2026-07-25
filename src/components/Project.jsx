@@ -18,8 +18,14 @@ import img2 from "../assets/Project_Img/Screenshot (481).png";
 import img3 from "../assets/Project_Img/Screenshot (482).png";
 import img4 from "../assets/Project_Img/Screenshot (483).png";
 import img5 from "../assets/Project_Img/Screenshot (484).png";
+import { useState } from "react";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
 
 const Project = () => {
+    const [open,setOpen]=useState(false);
+    const [index,setIndex]=useState(0);
   const projectDetails = {
     name: "Manga App",
     subtitle: "Interactive Manga Reading Platform",
@@ -38,11 +44,11 @@ const Project = () => {
   };
 
   return (
-    <div className="project-section flex items-center justify-center min-h-screen w-full  text-white  animate-fade-in w-fu">
+    <div className="animate-block-appear project-section flex items-center justify-center min-h-screen w-full  text-white">
       <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center bg-slate-800/60 p-6 md:p-10 rounded-2xl border border-slate-700/60 backdrop-blur-md shadow-2xl animate-fade-in-left">
         
         {/* --- LEFT COLUMN: Image Swiper --- */}
-        <div className="swiper-wrapper-container w-full h-64 sm:h-80 md:h-96 rounded-xl overflow-hidden shadow-xl border border-slate-700 relative animate-block-appear">
+        <div className=" w-full h-64 sm:h-80 md:h-96 rounded-xl overflow-hidden shadow-xl border border-slate-700 relative">
           <Swiper
             grabCursor={true}
             effect={'creative'}
@@ -57,7 +63,7 @@ const Project = () => {
             }}
             navigation={true}
             pagination={{ clickable: true }}
-            autoplay={{ delay: 4000, disableOnInteraction: false }}
+             autoplay={open?false:{ delay: 4000, disableOnInteraction: false }}
             modules={[EffectCreative, Navigation, Pagination, Autoplay]}
             className="w-full h-full mySwiper"
           >
@@ -65,16 +71,22 @@ const Project = () => {
               <SwiperSlide key={idx} className="w-full h-full bg-slate-950 flex items-center justify-center">
                 <img
                   src={img}
+                  loading="lazy"
+                  onClick={()=>{
+                      setOpen(true);
+                      setIndex(index);
+                  }}
                   alt={`${projectDetails.name} preview ${idx + 1}`}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover cursor-zoom-in"
                 />
+                
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
 
        
-        <div className="project-info flex flex-col justify-center space-y-5 animate-block-appear">
+        <div className="project-info flex flex-col justify-center space-y-5">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
               {projectDetails.subtitle}
@@ -123,6 +135,16 @@ const Project = () => {
         </div>
 
       </div>
+        <Lightbox
+    open={open}
+    close={()=>{setOpen(false)}}
+     index={index}
+    slides={projectDetails.images
+      .map((img)=>
+    ({src:img})
+    )}
+    plugins={[Zoom]}
+    />
     </div>
   );
 };
