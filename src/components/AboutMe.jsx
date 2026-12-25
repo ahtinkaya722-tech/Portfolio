@@ -1,11 +1,12 @@
 
 import "../css/section1.css"
-import profileImage from "../img/photo_2026-05-20_21-49-30.jpg"
+import profileImage from "../img/Me.jpg"
 import cvFile from "../assets/A_Htin_Ka_Ya_CV.pdf"
 import { useState } from "react";
 import ContactBox from "./ContactBox";
 import { FaFacebookF, FaInstagram, FaLinkedin, FaTiktok } from "react-icons/fa6";
-import { FaReact, FaNodeJs, FaJava, FaJs, FaVideo, FaFilm, FaIcons } from "react-icons/fa";
+import { FaReact, FaNodeJs, FaJava, FaJs, FaVideo, FaFilm, FaIcons,FaImage,FaMagic } from "react-icons/fa";
+
 import { SiSpring, SiMysql } from "react-icons/si";
 
 const AboutMe = () => {
@@ -19,7 +20,13 @@ const AboutMe = () => {
       <div className="grid-container w-full h-full">
        
         <div className="grid_item profile_card animate-fade-in">
-          <img src={profileImage} alt="profile" />
+         
+           <img
+  src={profileImage}
+  alt="profile"
+  className="w-full h-full object-cover object-center"
+/>
+
         </div>
 
         <div className="grid_item info_card animate-fade-in-left">
@@ -45,7 +52,7 @@ const AboutMe = () => {
         {/* link card */}
 
         <div className="grid_item links_card animate-fade-in-left">
-          <h3>Links</h3>
+          <h3 className="text-black font-black">Social Platform</h3>
           <div className="links-icons">
             <a href="https://www.linkedin.com/in/ahtinkaya-ahtinkaya-7080b7410/" target="_blank">
               <FaLinkedin />
@@ -79,11 +86,13 @@ const AboutMe = () => {
           </ul>
         </div>
         <div className="grid_item other_skills_card animate-fade-in">
-          <h3>Other Skills</h3>
+          <h3>Media Skills</h3>
           <ul className="other_skills">
             <li className="media-skill"><FaFilm /> DaVinci Resolve</li>
+            <li className="media-skill"><FaFilm /> After Effect</li>
+
             <li className="media-skill"><FaVideo /> Camera Settings</li>
-            <li className="media-skill"><FaIcons /> Media Production</li>
+                 <li className="media-skill"><FaImage /> Photoshop</li>
           </ul>
         </div>
         <div className="grid_item status_card animate-fade-in-left">
